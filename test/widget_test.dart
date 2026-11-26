@@ -1,30 +1,23 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:islami_app_sat_c21/main.dart';
+import 'package:islami_app_sat_c21/ui/screens/home/home_screen.dart';
+import 'package:islami_app_sat_c21/ui/screens/splash/splash_screen.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('Splash shows logo then opens home screen', (tester) async {
+    // big surface: the test font (Ahem) draws every letter as a wide square
+    tester.view.physicalSize = const Size(2400, 4000);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+
     await tester.pumpWidget(const MyApp());
+    expect(find.byType(SplashScreen), findsOneWidget);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // wait for the 2 seconds delay and the route animation
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.byType(HomeScreen), findsOneWidget);
   });
 }
