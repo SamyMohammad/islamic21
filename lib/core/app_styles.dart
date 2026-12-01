@@ -15,7 +15,7 @@ class AppStyles {
     color: AppColors.whiteColor,
   );
   static TextStyle bold14White = GoogleFonts.elMessiri(
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: FontWeight.bold,
     color: AppColors.whiteColor,
   );

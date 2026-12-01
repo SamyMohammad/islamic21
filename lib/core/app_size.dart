@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 
 class AppSize {
   static double getWidth(BuildContext context) =>
-      MediaQuery.of(context).size.width;
+      MediaQuery.sizeOf(context).width;
 
   static double getHeight(BuildContext context) =>
-      MediaQuery.of(context).size.height;
+      MediaQuery.sizeOf(context).height;
 }
 
 /// extension
 extension SizeConfig on BuildContext {
-  double get width => MediaQuery.of(this).size.width;
+  double get width => MediaQuery.sizeOf(this).width;
 
-  double get height => MediaQuery.of(this).size.height;
+  double get height => MediaQuery.sizeOf(this).height;
 }

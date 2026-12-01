@@ -9,7 +9,7 @@ import 'package:islami_app_sat_c21/ui/screens/home/tabs/sebha/sebha_tab.dart';
 import 'package:islami_app_sat_c21/ui/screens/home/tabs/time/time_tab.dart';
 
 class HomeScreen extends StatefulWidget {
-  HomeScreen({super.key});
+  const HomeScreen({super.key});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
