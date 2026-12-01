@@ -86,4 +86,28 @@ void main() {
     expect(find.text('This sura is not available yet'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Typing in the search box filters the suras', (tester) async {
+    await openHome(tester);
+
+    await tester.enterText(find.byType(TextField), 'يس');
+    await settle(tester);
+    expect(find.byType(SuraItem), findsOneWidget);
+
+    // the clear button brings the list back
+    await tester.tap(find.byIcon(Icons.clear));
+    await settle(tester);
+    expect(find.byIcon(Icons.clear), findsNothing);
+    expect(find.byType(SuraItem).evaluate().length, greaterThan(1));
+  });
+
+  testWidgets('Search with no result shows a message', (tester) async {
+    await openHome(tester);
+
+    await tester.enterText(find.byType(TextField), 'zzzz');
+    await settle(tester);
+
+    expect(find.byType(SuraItem), findsNothing);
+    expect(find.text('No sura found'), findsOneWidget);
+  });
 }
