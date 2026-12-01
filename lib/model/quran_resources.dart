@@ -1,3 +1,5 @@
+import 'package:islami_app_sat_c21/model/sura.dart';
+
 class QuranResources {
   static const List<String> arabicQuranSuraList = [
     "الفاتحه",
@@ -347,4 +349,14 @@ class QuranResources {
     '5',
     '6',
   ];
+
+  static final List<Sura> suras = List.generate(
+    arabicQuranSuraList.length,
+    (index) => Sura(
+      index: index,
+      nameEn: englishQuranSuraList[index],
+      nameAr: arabicQuranSuraList[index],
+      versesCount: int.parse(ayaNumberList[index]),
+    ),
+  );
 }

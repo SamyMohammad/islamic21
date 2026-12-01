@@ -97,7 +97,10 @@ class _HomeScreenState extends State<HomeScreen> {
               spacing: context.height * 0.02,
               children: [
                 Image.asset(AppAssets.logo),
-                Expanded(child: tabsList[selectedIndex]),
+                // IndexedStack keeps the state of every tab
+                Expanded(
+                  child: IndexedStack(index: selectedIndex, children: tabsList),
+                ),
               ],
             ),
           ),

@@ -3,10 +3,12 @@ import 'package:islami_app_sat_c21/core/app_assets.dart';
 import 'package:islami_app_sat_c21/core/app_colors.dart';
 import 'package:islami_app_sat_c21/core/app_size.dart';
 import 'package:islami_app_sat_c21/core/app_styles.dart';
-import 'package:islami_app_sat_c21/ui/screens/home/tabs/hadeth/hadeth_tab.dart';
+import 'package:islami_app_sat_c21/model/hadeth.dart';
 
 class HadethDetailsScreen extends StatelessWidget {
-  const HadethDetailsScreen({super.key});
+  final Hadeth hadeth;
+
+  const HadethDetailsScreen({super.key, required this.hadeth});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +36,7 @@ class HadethDetailsScreen extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.2),
                 child: Text(
-                  HadethTab.title,
+                  hadeth.title,
                   textAlign: TextAlign.center,
                   textDirection: TextDirection.rtl,
                   style: AppStyles.bold24Primary,
@@ -46,7 +48,7 @@ class HadethDetailsScreen extends StatelessWidget {
             child: SingleChildScrollView(
               padding: EdgeInsets.symmetric(horizontal: width * 0.05),
               child: Text(
-                HadethTab.content,
+                hadeth.content,
                 textAlign: TextAlign.center,
                 textDirection: TextDirection.rtl,
                 style: AppStyles.bold20Primary,

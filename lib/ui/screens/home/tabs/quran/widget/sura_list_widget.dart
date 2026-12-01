@@ -25,11 +25,12 @@ class SuraListWidget extends StatelessWidget {
             return InkWell(
               onTap: () {
                 //todo: navigate to sura details screen
-                Navigator.of(
-                  context,
-                ).pushNamed(AppRoutes.suraDetails1RouteName, arguments: index);
+                Navigator.of(context).pushNamed(
+                  AppRoutes.suraDetails1RouteName,
+                  arguments: QuranResources.suras[index],
+                );
               },
-              child: SuraItem(index: index),
+              child: SuraItem(sura: QuranResources.suras[index]),
             );
           },
           separatorBuilder: (context, index) {
@@ -41,7 +42,7 @@ class SuraListWidget extends StatelessWidget {
               endIndent: width * 0.06,
             );
           },
-          itemCount: QuranResources.ayaNumberList.length,
+          itemCount: QuranResources.suras.length,
         ),
       ],
     );
